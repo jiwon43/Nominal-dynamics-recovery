@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nominal-Dynamics Recovery for Sim-to-Real RL via EID Compensation</title>
+<meta name="claude:search" content="An academic project page for a reinforcement learning control paper on sim-to-real transfer with equivalent-input-disturbance compensation. It has the title, authors, abstract, method figures, hardware results on a rotary inverted pendulum, experiment videos and a BibTeX block. Laid out like a typical research project website with a centered column and pill-shaped link buttons.">
+<meta name="description" content="Nominal-dynamics recovery for sim-to-real reinforcement learning via equivalent-input-disturbance (EID) compensation, validated on a Quanser QUBE-Servo 2 rotary inverted pendulum.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: calm, precise research page; lets the hardware results speak.
+   IDEA: the journal article's own figure plates, set as a clean single column.
+   PICTURE: the two hardware runs side by side at the top, then the paper's figures.
+   COLOUR and TYPE: white paper, near-black ink, one pendulum red accent from the QUBE arm; Source Serif title, Noto Sans body.
+   LAYOUT: centered 960px column, sections ruled by headings, figures full column width. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121315);--ink:light-dark(#1b1c1f,#e8e8ea);--mute:light-dark(#5d6168,#a3a7ae);
+  --line:light-dark(#e4e5e8,#2c2e33);--soft:light-dark(#f5f5f7,#1b1d20);--acc:light-dark(#b3122e,#ff5a73);
+  --btn:light-dark(#1b1c1f,#e8e8ea);--btnink:light-dark(#fff,#121315);--plate:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.wrap{max-width:960px;margin:0 auto;padding:0 max(4vw,16px)}
+header.hero{text-align:center;padding:clamp(40px,7vw,84px) 0 28px}
+h1{font:600 clamp(28px,4.2vw,44px)/1.12 "Source Serif 4",Georgia,serif;margin:0 auto 22px;max-width:880px;text-wrap:balance}
+.authors{font-size:18px;margin:0 0 6px;line-height:1.8}
+.authors span{white-space:nowrap;margin:0 .45em}
+.affil{color:var(--mute);font-size:14.5px;line-height:1.6;margin:0 auto;max-width:760px}
+.note{color:var(--mute);font-size:14px;margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 0}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--btn);color:var(--btnink);text-decoration:none;font-weight:500;font-size:15.5px}
+.links a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.links a.off{background:transparent;color:var(--mute);border:1px dashed var(--line);cursor:default}
+.links svg{width:17px;height:17px;fill:currentColor}
+section{padding:34px 0;border-top:1px solid var(--line)}
+h2{font:600 30px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 18px;text-align:center}
+h3{font-size:19px;margin:30px 0 10px}
+p{margin:0 0 14px}
+.teaser{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:640px;margin:8px auto 0}
+.vid .lab{display:block;text-align:center;font-weight:600;font-size:15px;margin-bottom:8px}.vid .lab.bad{color:var(--mute)}.vid .lab.good{color:var(--acc)}
+.vid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#000;display:block}
+.cap{color:var(--mute);font-size:14px;line-height:1.5;margin-top:8px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 0}
+.stat{background:var(--soft);border-radius:10px;padding:18px 18px 16px}
+.stat b{display:block;font:600 clamp(26px,3.4vw,34px)/1.1 "Source Serif 4",Georgia,serif;color:var(--acc)}
+.stat span{font-size:14.5px;color:var(--mute);line-height:1.45;display:block;margin-top:6px}
+figure{margin:22px 0}
+figure .plate{background:var(--plate);border-radius:8px;padding:10px;border:1px solid var(--line)}
+figure img{display:block;width:100%;height:auto}
+figcaption{color:var(--mute);font-size:14.5px;line-height:1.55;margin-top:10px}
+figcaption b{color:var(--ink)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.narrow{max-width:520px;margin-inline:auto}
+.slot{position:relative}
+.tag{position:absolute;top:10px;right:10px;background:var(--acc);color:#fff;font-size:12.5px;font-weight:500;padding:3px 10px;border-radius:999px;z-index:1}
+.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:300px;border:2px dashed var(--line);border-radius:10px;background:var(--soft);color:var(--mute);padding:24px;font-size:15px}
+.ph strong{color:var(--ink);font-size:17px;margin-bottom:6px}
+ol.contrib{padding-left:1.3em;margin:0 0 6px}ol.contrib li{margin-bottom:8px}
+.eq{background:var(--soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0 16px}
+.thm{border-left:3px solid var(--acc);padding:4px 0 4px 16px;margin:16px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:190px}
+thead th{font-weight:600;border-bottom:2px solid var(--ink)}
+tr.eid td{font-weight:600}
+td.fail{color:var(--acc)}
+.bars{display:grid;gap:10px;margin:18px 0 6px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.track{display:grid;gap:4px}
+.track i{display:block;height:12px;border-radius:3px;background:var(--mute);opacity:.55}
+.track i.e{background:var(--acc);opacity:1}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);margin-top:4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bib{position:relative}
+.bib pre{background:var(--soft);border-radius:10px;padding:18px;overflow-x:auto;font-size:13.5px;line-height:1.5;margin:0}
+.bib button{position:absolute;top:10px;right:10px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px "Noto Sans",sans-serif;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);font-size:13.5px;text-align:center}
+@media(max-width:640px){.pair,.stats{grid-template-columns:minmax(0,1fr)}.teaser{gap:10px}h2{font-size:26px}table{font-size:13px}th:first-child,td:first-child{min-width:150px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Nominal-Dynamics Recovery for Sim-to-Real Reinforcement Learning via EID Compensation</h1>
+  <!-- ANONYMOUS MODE (for review): to show real authors, replace the line below with the author block in README.md -->
+  <p class="authors">Anonymous Author(s)</p>
+  <p class="note">Under review, 2026</p>
+
+  <!-- LINKS: replace href="#" with the real URLs and remove class="off" when they are ready -->
+  <nav class="links" aria-label="Paper links">
+    <a href="#" class="off" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 3v5h5"/></svg>Paper (soon)</a>
+    <a href="#" class="off" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Code (soon)</a>
+    <a href="#videos"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a>
+    <a href="#bibtex"><svg viewBox="0 0 24 24"><path d="M4 4h16v4H4zm0 6h16v4H4zm0 6h10v4H4z"/></svg>BibTeX</a>
+  </nav>
+</header>
+
+<!-- TEASER: the two hardware recordings -->
+<div class="teaser" id="teaser">
+  <div class="vid">
+    <span class="lab bad">Without EID observer</span>
+    <video src="assets/video/exp1.mp4" poster="assets/video/exp1_poster.jpg" muted loop playsinline autoplay preload="metadata" controls></video>
+  </div>
+  <div class="vid">
+    <span class="lab good">With EID observer</span>
+    <video src="assets/video/exp2.mp4" poster="assets/video/exp2_poster.jpg" muted loop playsinline autoplay preload="metadata" controls></video>
+  </div>
+</div>
+<p class="cap">The same SAC policy, trained only on a linearized nominal model, under a 3 V, 0.1 s pulse disturbance on the Quanser QUBE-Servo 2. Without the EID observer the pendulum loses balance; with it, the pendulum recovers and stays upright.</p>
+
+<section id="abstract">
+  <h2>Abstract</h2>
+  <p>A reinforcement learning (RL) policy trained on a simplified nominal model can suffer performance degradation when the dynamics and measurements of the physical system differ from its training environment. This paper develops and experimentally evaluates an equivalent-input-disturbance (EID) compensation framework for nominal-dynamics recovery in sim-to-real control. A soft actor-critic (SAC) policy is trained on a linearized model with sensor quantization. The same nominal model serves as the recovery target during hardware operation and is used to design the EID observer. During hardware operation, the trained policy is retained while the filtered EID estimate is subtracted from the control input to compensate for the dynamics mismatch. The residual EID is derived explicitly, and the compensation error is shown to be uniformly ultimately bounded.</p>
+  <p>The proposed method is evaluated through hardware experiments on a Quanser QUBE-Servo 2 rotary inverted pendulum. Without an injected pulse, EID compensation reduces the pendulum-angle root mean square (RMS) from 1.5762° to 0.6584°, a reduction of approximately 58.2%. The compensated controller recovers after a 3 V, 0.1 s pulse disturbance under which the uncompensated controller loses balance. In a separate comparison, sensor modeling reduces the control-input RMS from 2.5027 V to 1.7380 V while maintaining similar balancing performance. The results support the feasibility and measured benefit of deploying a nominal-model policy with EID compensation for upright balancing.</p>
+  <div class="stats">
+    <div class="stat"><b>−58.2%</b><span>Pendulum-angle RMS with EID, no pulse (1.5762° → 0.6584°)</span></div>
+    <div class="stat"><b>3 V pulse</b><span>Balance regained only with EID compensation</span></div>
+    <div class="stat"><b>−30.6%</b><span>Control-input RMS with sensor modeling (2.5027 V → 1.7380 V)</span></div>
+  </div>
+</section>
+
+<section id="method">
+  <h2>Method</h2>
+  <p>The framework uses the nominal model as a common target for policy learning and compensation. The policy is trained to control this model, and the EID loop subsequently compensates for the mismatch of the physical plant. Figure 1 summarizes these two phases.</p>
+  <p>In Fig. 1(a), the SAC policy is trained in the training environment, which consists of the nominal dynamics and the sensor model. The policy generates the control input <span class="m">u_s</span>, and the sensor model provides the quantized observation <span class="m">s_t</span>. In Fig. 1(b), the trained policy is applied to the physical plant with its parameters fixed. The EID loop is part of the EID-compensated physical plant; the policy receives <span class="m">s_t</span> from the physical sensors and generates <span class="m">u_s</span> as in training. The <i>Recovery target</i> arrow indicates that, for a given <span class="m">u_s</span>, the compensated plant should produce approximately the same response as the nominal model.</p>
+
+  <figure id="fig1">
+    <div class="plate"><img src="assets/img/fig1.png" alt="Policy learning on the nominal model and hardware operation with EID compensation" loading="lazy"></div>
+    <figcaption><b>Figure 1.</b> Policy learning on the nominal model and hardware operation with EID compensation. (a) The SAC policy is trained in the training environment consisting of the nominal dynamics and the sensor model. (b) The trained policy, with its parameters fixed, is applied to the physical plant compensated by the EID loop. The arrow labeled <i>Recovery target</i> indicates that the EID-compensated physical plant is made to behave approximately like the nominal dynamics.</figcaption>
+  </figure>
+
+  <h3>Contributions</h3>
+  <ol class="contrib">
+    <li><b>A nominal-dynamics recovery framework for sim-to-real RL.</b> A single linearized nominal model is the common target for policy learning and EID compensation. Sensor characteristics enter training through quantization modeling, while the dynamics mismatch of the physical plant is compensated for by EID.</li>
+    <li><b>EID compensation with a fixed trained policy.</b> The scheme recovers the nominal dynamics on the physical plant while the trained policy remains fixed. The residual disturbance after compensation is derived explicitly, and the compensation error is shown to be uniformly ultimately bounded under a bounded-rate assumption on the disturbance.</li>
+    <li><b>Hardware validation.</b> Reduced pendulum-angle RMS during balancing, regained balance after a pulse that makes the uncompensated system fall, and reduced input RMS in a separate sensor-modeling comparison.</li>
+  </ol>
+
+  <h3>Policy learning on the nominal model</h3>
+  <p>The nominal dynamics are <span class="m">\dot x = Ax + Bu,\; y = Cx</span>. A soft actor-critic policy is trained on this model with sensor quantization, maximizing the entropy-regularized objective</p>
+  <div class="eq">$$J(\pi)=\sum_{t=0}^{T}\mathbb{E}_{\rho_\pi}\big[r(s_t,a_t)+\alpha\,\mathcal{H}(\pi(\cdot\mid s_t))\big].$$</div>
+  <p>SAC is used without modification. The policy parameters stay fixed after training, so the contribution lies in the deployment architecture rather than a new update rule.</p>
+
+  <h3>EID compensation at deployment</h3>
+  <p>The effect of model mismatch and disturbances is represented as an equivalent input disturbance <span class="m">d_{eid}</span>, estimated by a state observer built from the same nominal matrices and passed through a low-pass filter. The filtered estimate is subtracted from the policy output <span class="m">u_s</span>, which gives</p>
+  <div class="eq">$$\dot x = Ax + Bu_s + B\big(d_{eid}-\hat d_{eid,f}\big).$$</div>
+  <p>The first two terms are the nominal dynamics driven by the learned policy; the last term is the residual equivalent input disturbance. Shrinking this residual makes the physical closed loop recover the behavior seen during training.</p>
+
+  <p>Figure 2 shows the implementation. The learned policy provides <span class="m">u_s</span>, and the EID loop uses the measured output and the nominal model to compute <span class="m">\hat d_{eid,f}</span>. The state observer <span class="m">\dot{\hat x}=A\hat x+Bu_s+L(y-C\hat x)</span> gives the EID estimate <span class="m">\hat d_{eid}=B^{+}L(y-C\hat x)+u_s-u</span>, which is low-pass filtered by <span class="m">\tau\dot{\hat d}_{eid,f}+\hat d_{eid,f}=\hat d_{eid}</span>, and the input applied to the actuator is <span class="m">u=u_s-\hat d_{eid,f}</span>.</p>
+  <figure id="fig2">
+    <div class="plate"><img src="assets/img/fig2.png" alt="EID compensation loop around the physical plant" loading="lazy"></div>
+    <figcaption><b>Figure 2.</b> EID compensation around the physical plant. The trained policy generates the nominal control input <span class="m">u_s</span>, and the filtered EID estimate is subtracted to obtain the applied input. The equation numbers in the diagram refer to the observer, EID estimate, and filter equations in the paper.</figcaption>
+  </figure>
+
+  <div class="thm">
+    <p><b>Theorem 1 (compensation error).</b> If the augmented error matrix <span class="m">A_a</span> is Hurwitz and <span class="m">|\dot d_{eid}|\le\delta_{\max}</span>, the augmented error <span class="m">\tilde x_a=[\tilde x^{T},\tilde d_{eid}]^{T}</span> is globally uniformly ultimately bounded, with</p>
+    <div class="eq">$$\limsup_{t\to\infty}\|\tilde x_a(t)\|_2\le 2c_a\sqrt{\frac{\lambda_{\max}(P_a)}{\lambda_{\min}(P_a)}},\qquad c_a=\|P_aB_a\|_2\,\delta_{\max}.$$</div>
+    <p style="margin:0">If <span class="m">\delta\equiv0</span>, the error converges exponentially to zero.</p>
+  </div>
+</section>
+
+<section id="results">
+  <h2>Hardware Results</h2>
+  <p>Experiments run on a Quanser QUBE-Servo 2 in MATLAB at a 1 ms sampling period for 10 s. A swing-up maneuver precedes balancing, and the RL controller takes over when the pendulum is within 15° of upright. To introduce model mismatch, the nominal inertias were set to <span class="m">J_r^*=1.05J_r</span> and <span class="m">J_p^*=1.1J_p</span>.</p>
+
+<figure id="overview">
+    <img id="ov-img" src="assets/img/results_overview.png" alt="Hardware experiments with the nominal-model policy: balancing error, pulse recovery, and sensor modeling">
+    <figcaption><b>Results at a glance.</b> Hardware experiments with the nominal-model policy on the QUBE-Servo 2. Left: EID compensation lowers the pendulum-angle RMS by 58.2% without an injected disturbance (1.5762° → 0.6584°, t = 4–10 s). Middle: under a 3 V, 0.1 s input pulse at t = 7 s, balance is lost without EID and regained with EID. Right: in a separate comparison, sensor modeling lowers the control-input RMS by 30.6% (2.5027 V → 1.7380 V).</figcaption>
+  </figure>
+  <template id="ph-tpl"><div class="ph"><strong>Results-at-a-glance figure</strong>Coming soon. Save it as assets/img/results_overview.png and it will appear here.</div></template>
+
+  <h3>Scenario 1 · Policies trained on the linearized vs. nonlinear model</h3>
+  <p>In training, the linearized model reached 500 good episodes (return above 980 with balance kept for the full 10 s) about 350 episodes earlier than Quanser's nonlinear model. For hardware, the linearized-model policy was taken after 3,000 episodes and the nonlinear-model policy after 20,000 episodes, because the latter had not converged at 3,000 episodes. On hardware, both selected policies balance the pendulum, and the linearized-model policy uses a smaller control input in the recorded responses.</p>
+  <figure class="narrow">
+    <div class="plate"><img src="assets/img/fig3.png" alt="Training comparison of linearized and nonlinear models" loading="lazy"></div>
+    <figcaption><b>Figure 3.</b> Training comparison: (a) pendulum angle; (b) arm angle; (c) episode returns; (d) cumulative number of good episodes.</figcaption>
+  </figure>
+  <div class="pair">
+    <figure><div class="plate"><img src="assets/img/fig4.png" alt="Hardware response of linearized-model policy" loading="lazy"></div>
+      <figcaption><b>Figure 4.</b> Policy trained on the linearized nominal model: (a) pendulum angle; (b) motor voltage.</figcaption></figure>
+    <figure><div class="plate"><img src="assets/img/fig5.png" alt="Hardware response of nonlinear-model policy" loading="lazy"></div>
+      <figcaption><b>Figure 5.</b> Policy trained on the nonlinear model: (a) pendulum angle; (b) motor voltage.</figcaption></figure>
+  </div>
+
+  <h3>Scenario 2 · Effect of EID compensation</h3>
+  <p>Without a pulse, the nominal-model policy balances on its own and EID reduces the steady-state oscillation, at the cost of a larger control input. With a 3 V, 0.1 s pulse at t = 7 s, the uncompensated pendulum falls, while the compensated one returns near upright at about t = 8 s.</p>
+  <div class="pair">
+    <figure><div class="plate"><img src="assets/img/fig6.png" alt="Without EID, no pulse" loading="lazy"></div>
+      <figcaption><b>Figure 6.</b> Without EID, no pulse (Case 1).</figcaption></figure>
+    <figure><div class="plate"><img src="assets/img/fig8.png" alt="Without EID, 3 V pulse" loading="lazy"></div>
+      <figcaption><b>Figure 8.</b> Without EID, 3 V pulse at t = 7 s (Case 3): balance is lost.</figcaption></figure>
+    <figure><div class="plate"><img src="assets/img/fig7.png" alt="With EID, no pulse" loading="lazy"></div>
+      <figcaption><b>Figure 7.</b> With EID, no pulse (Case 2): (c) shows the EID estimate.</figcaption></figure>
+    <figure><div class="plate"><img src="assets/img/fig9.png" alt="With EID, 3 V pulse" loading="lazy"></div>
+      <figcaption><b>Figure 9.</b> With EID, 3 V pulse at t = 7 s (Case 4): balance is regained.</figcaption></figure>
+  </div>
+
+  <h3>Scenario 3 · Different pulse amplitudes</h3>
+  <p>Pendulum-angle RMS (degrees) over t = 4–10 s, including the pulse transient. The compensated controller is lower at every amplitude where both stay balanced.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Controller</th><th>No pulse</th><th>0.5 V</th><th>1 V</th><th>1.5 V</th><th>2 V</th><th>2.5 V</th><th>3 V</th></tr></thead>
+      <tbody>
+        <tr class="eid"><td>Nominal-model policy with EID</td><td>0.6584</td><td>0.7074</td><td>0.7383</td><td>0.9105</td><td>1.2875</td><td>2.0803</td><td>7.4112</td></tr>
+        <tr><td>Nominal-model policy without EID</td><td>1.5762</td><td>1.4203</td><td>1.4203</td><td>1.8266</td><td>1.7558</td><td>8.2877</td><td class="fail">Loss of balance</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="bars" id="bars" aria-label="Pendulum-angle RMS by pulse amplitude"></div>
+  <div class="legend"><span><i style="background:var(--acc)"></i>With EID</span><span><i style="background:var(--mute);opacity:.55"></i>Without EID</span><span>Bar length ∝ RMS (°); 3 V without EID: loss of balance</span></div>
+
+  <h3>Scenario 4 · Effect of sensor modeling</h3>
+  <p>Both policies balance the pendulum, but the one trained with sensor quantization needs a smaller control input: RMS 1.7380 V versus 2.5027 V, about 30.6% lower.</p>
+  <figure class="narrow">
+    <div class="plate"><img src="assets/img/fig10.png" alt="With and without sensor modeling" loading="lazy"></div>
+    <figcaption><b>Figure 10.</b> (a) Pendulum angle; (b) motor voltage without sensor modeling; (c) with sensor modeling.</figcaption>
+  </figure>
+</section>
+
+<section id="videos">
+  <h2>Experiment Videos</h2>
+  <p>Same nominal-model policy, same 3 V, 0.1 s pulse disturbance; the only difference is the EID observer (cf. Figs. 8 and 9).</p>
+  <div class="teaser">
+    <figure class="vid" style="margin:0">
+      <video src="assets/video/exp1.mp4" poster="assets/video/exp1_poster.jpg" controls muted playsinline preload="metadata"></video>
+      <figcaption class="cap"><b>Without EID observer.</b> The pendulum loses balance after the pulse.</figcaption>
+    </figure>
+    <figure class="vid" style="margin:0">
+      <video src="assets/video/exp2.mp4" poster="assets/video/exp2_poster.jpg" controls muted playsinline preload="metadata"></video>
+      <figcaption class="cap"><b>With EID observer.</b> The pendulum regains balance after the pulse.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="limitations">
+  <h2>Scope and Limitations</h2>
+  <p>The experiments cover balancing around the upright position on a single platform, with the specified parameter mismatch and short pulse disturbances. The compensation-error analysis does not guarantee global stability of the closed loop with the neural-network policy. The experiments do not directly compare the full state with the undisturbed trajectory of the nominal model. Persistent disturbances, a wider nonlinear range, repeated-trial variability and comparisons with alternative transfer controllers are left for future work.</p>
+</section>
+
+<section id="bibtex">
+  <h2>BibTeX</h2>
+  <!-- BIBTEX: update journal/volume/year once the paper is accepted -->
+  <div class="bib">
+    <button type="button" id="copy">Copy</button>
+<pre id="bibtext">@article{anonymous2026nominal,
+  title   = {Nominal-Dynamics Recovery for Sim-to-Real Reinforcement Learning via EID Compensation},
+  author  = {Anonymous},
+  journal = {Under review},
+  year    = {2026}
+}</pre>
+  </div>
+</section>
+
+</div>
+<footer>
+  <div class="wrap">This page follows the layout of common academic project pages. © 2026 the authors.</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+  const amps=['None','0.5 V','1 V','1.5 V','2 V','2.5 V','3 V'];
+  const eid=[0.6584,0.7074,0.7383,0.9105,1.2875,2.0803,7.4112];
+  const noe=[1.5762,1.4203,1.4203,1.8266,1.7558,8.2877,null];
+  const max=8.5;
+  const w=v=>(v/max*100).toFixed(1)+'%';
+  document.getElementById('bars').innerHTML=amps.map((a,i)=>
+    `<div class="bar"><span>${a}</span><div class="track"><i class="e" style="width:${w(eid[i])}" title="With EID ${eid[i]}°"></i>${
+      noe[i]==null?'<i style="width:100%;background:repeating-linear-gradient(45deg,var(--mute) 0 4px,transparent 4px 8px)" title="Without EID: loss of balance"></i>'
+      :`<i style="width:${w(noe[i])}" title="Without EID ${noe[i]}°"></i>`}</div></div>`).join('');
+
+  const ov=document.getElementById('ov-img');
+  const toPh=()=>ov.isConnected&&ov.replaceWith(document.getElementById('ph-tpl').content.cloneNode(true));
+  if(ov.complete&&!ov.naturalWidth) toPh(); else ov.addEventListener('error',toPh);
+
+  for(const el of document.querySelectorAll('.m')) el.textContent='$'+el.textContent+'$';
+  const render=()=>{ if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); };
+  if(document.readyState==='complete') render(); else window.addEventListener('load',render);
+
+  const btn=document.getElementById('copy');
+  btn.addEventListener('click',async()=>{
+    try{ await navigator.clipboard.writeText(document.getElementById('bibtext').textContent); btn.textContent='Copied'; }
+    catch(e){ const r=document.createRange(); r.selectNodeContents(document.getElementById('bibtext')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent='Selected'; }
+    setTimeout(()=>btn.textContent='Copy',1600);
+  });
+}
+</script>
+</body>
+</html>
