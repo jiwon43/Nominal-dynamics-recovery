@@ -201,10 +201,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);fo
 
   <!-- ============ SLOT: RESULTS AT A GLANCE (to be added) ============
        To fill: save the figure as assets/img/results_overview_v6.png. It appears automatically;
-       until then this figure is hidden. Then edit the caption below. -->
+       until then this figure is hidden. Source: slide 3 of RL_EID_figure_proposals_revised_v6.pptx. -->
   <figure id="overview">
-    <img id="ov-img" src="assets/img/results_overview_v6.png" alt="Experimental results at a glance">
-    <figcaption><b>Results at a glance.</b> Summary of the hardware experiments.</figcaption>
+    <img id="ov-img" src="assets/img/results_overview_v6.png" alt="Hardware experiments with the nominal-model policy: nominal-response recovery under a 3 V offset, pulse recovery, and sensor modeling">
+    <figcaption><b>Results at a glance.</b> Left: under a constant 3 V input offset, EID keeps the response close to the nominal-model response (RMS deviation 2.9° vs. 55.7° without EID, one trial each). Middle: after a 5.5 V, 0.1 s pulse at t = 7 s, the policy regains balance in 5 of 5 trials with EID and in none without. Right: in a separate comparison without EID, sensor modeling lowers the pendulum-angle RMS from 0.602° to 0.312°. Without a disturbance, EID raises the angle RMS from 0.31° to 0.65° (Scenario 2).</figcaption>
   </figure>
   <template id="ph-tpl"><div class="ph"><strong>Results-at-a-glance figure</strong>Coming soon. Save it as assets/img/results_overview_v6.png and it will appear here.</div></template>
 
