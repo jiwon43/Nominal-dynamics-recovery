@@ -7,7 +7,7 @@ Static site for GitHub Pages. Open `index.html` locally or push this folder to a
 |---|---|---|
 | Figure 1 | `assets/img/fig1.png` | Overwrite the file, edit the caption |
 | Figure 2 | `assets/img/fig2.png` | Overwrite the file, edit the caption |
-| Results at a glance (new) | `assets/img/results_overview_v6.png` | Just add the file; it replaces the dashed placeholder automatically. Edit the caption in `#overview` |
+| Results at a glance (new) | `assets/img/results_overview_v6.png` | Just add the file; it appears automatically (the slot is hidden until then). Edit the caption in `#overview` |
 
 Search `FIGURE 1`, `FIGURE 2` and `SLOT:` in `index.html` to find each spot.
 

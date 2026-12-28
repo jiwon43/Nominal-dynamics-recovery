@@ -201,7 +201,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);fo
 
   <!-- ============ SLOT: RESULTS AT A GLANCE (to be added) ============
        To fill: save the figure as assets/img/results_overview_v6.png. It appears automatically;
-       until then the dashed placeholder is shown. Then edit the caption below. -->
+       until then this figure is hidden. Then edit the caption below. -->
   <figure id="overview">
     <img id="ov-img" src="assets/img/results_overview_v6.png" alt="Experimental results at a glance">
     <figcaption><b>Results at a glance.</b> Summary of the hardware experiments.</figcaption>
@@ -393,7 +393,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);fo
       :`<i style="width:${w(noe[i])}" title="Without EID ${noe[i]}°"></i>`}</div></div>`).join('');
 
   const ov=document.getElementById('ov-img');
-  const toPh=()=>ov.isConnected&&ov.replaceWith(document.getElementById('ph-tpl').content.cloneNode(true));
+  const toPh=()=>ov.isConnected&&ov.closest('figure').remove();   // hidden until results_overview_v6.png exists
   if(ov.complete&&!ov.naturalWidth) toPh(); else ov.addEventListener('error',toPh);
 
   for(const el of document.querySelectorAll('.m')) el.textContent='$'+el.textContent+'$';
