@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nominal-Dynamics Recovery for Sim-to-Real RL via EID Compensation</title>
-<meta name="claude:search" content="An academic project page for a reinforcement learning control paper on sim-to-real transfer with equivalent-input-disturbance compensation. It has the title, authors, abstract, method figures, hardware results on a rotary inverted pendulum, experiment videos and a BibTeX block. Laid out like a typical research project website with a centered column and pill-shaped link buttons.">
+<meta name="claude:search" content="An academic project page for a reinforcement learning control paper on sim-to-real transfer with equivalent-input-disturbance compensation. It has the title, authors, abstract, method figures, hardware results tables and plots for a rotary inverted pendulum, experiment videos and a BibTeX block. Laid out like a typical research project website with a centered column and pill-shaped link buttons.">
 <meta name="description" content="Nominal-dynamics recovery for sim-to-real reinforcement learning via equivalent-input-disturbance (EID) compensation, validated on a Quanser QUBE-Servo 2 rotary inverted pendulum.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -42,12 +42,13 @@ h2{font:600 30px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 18px;text-align:
 h3{font-size:19px;margin:30px 0 10px}
 p{margin:0 0 14px}
 .teaser{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:640px;margin:8px auto 0}
+.cmpv{margin:8px auto 22px;max-width:720px}.cmpv video{width:100%;aspect-ratio:1152/1168;display:block;border-radius:10px;background:#0b0c0e}
 .vid .lab{display:block;text-align:center;font-weight:600;font-size:15px;margin-bottom:8px}.vid .lab.bad{color:var(--mute)}.vid .lab.good{color:var(--acc)}
 .vid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#000;display:block}
 .cap{color:var(--mute);font-size:14px;line-height:1.5;margin-top:8px;text-align:center}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:6px 0 0}
 .stat{background:var(--soft);border-radius:10px;padding:18px 18px 16px}
-.stat b{display:block;font:600 clamp(26px,3.4vw,34px)/1.1 "Source Serif 4",Georgia,serif;color:var(--acc)}
+.stat b{display:block;white-space:nowrap;font:600 clamp(22px,2.6vw,28px)/1.1 "Source Serif 4",Georgia,serif;color:var(--acc)}
 .stat span{font-size:14.5px;color:var(--mute);line-height:1.45;display:block;margin-top:6px}
 figure{margin:22px 0}
 figure .plate{background:var(--plate);border-radius:8px;padding:10px;border:1px solid var(--line)}
@@ -70,6 +71,11 @@ th:first-child,td:first-child{text-align:left;white-space:normal;min-width:190px
 thead th{font-weight:600;border-bottom:2px solid var(--ink)}
 tr.eid td{font-weight:600}
 td.fail{color:var(--acc)}
+td.pm{white-space:nowrap}
+.tbl{margin:14px 0 8px}
+.tcap{color:var(--mute);font-size:14px;line-height:1.5;margin:8px 0 18px}
+.spec td,.spec th{text-align:left;white-space:normal}.spec td:first-child{color:var(--mute);min-width:150px}
+.wide{max-width:none}
 .bars{display:grid;gap:10px;margin:18px 0 6px}
 .bar{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
 .track{display:grid;gap:4px}
@@ -81,8 +87,9 @@ td.fail{color:var(--acc)}
 .bib pre{background:var(--soft);border-radius:10px;padding:18px;overflow-x:auto;font-size:13.5px;line-height:1.5;margin:0}
 .bib button{position:absolute;top:10px;right:10px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px "Noto Sans",sans-serif;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);font-size:13.5px;text-align:center}
-@media(max-width:640px){.pair,.stats{grid-template-columns:minmax(0,1fr)}.teaser{gap:10px}h2{font-size:26px}table{font-size:13px}th:first-child,td:first-child{min-width:150px}}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}.teaser{gap:10px}h2{font-size:26px}table{font-size:13px}th:first-child,td:first-child{min-width:150px}}
 </style>
+
 </head>
 <body>
 <div class="wrap">
@@ -102,8 +109,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);fo
     <sup>3</sup>Dept. of Electrical Engineering, Incheon National University &nbsp;·&nbsp;
     <sup>4</sup>School of Energy Systems Engineering, Chung-Ang University
   </p>
-  <p class="affil"><sup>*</sup>Corresponding authors</p>
-  <p class="note">Under review, 2026</p>
+  <p class="note">* Corresponding authors &nbsp;·&nbsp; Under review, 2026</p>
 
   <!-- LINKS: replace href="#" with the real URLs and remove class="off" when they are ready -->
   <nav class="links" aria-label="Paper links">
@@ -114,146 +120,243 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);fo
   </nav>
 </header>
 
-<!-- TEASER: the two hardware recordings -->
-<div class="teaser" id="teaser">
-  <div class="vid">
-    <span class="lab bad">Without EID observer</span>
-    <video src="assets/video/exp1.mp4" poster="assets/video/exp1_poster.jpg" muted loop playsinline autoplay preload="metadata" controls></video>
-  </div>
-  <div class="vid">
-    <span class="lab good">With EID observer</span>
-    <video src="assets/video/exp2.mp4" poster="assets/video/exp2_poster.jpg" muted loop playsinline autoplay preload="metadata" controls></video>
-  </div>
-</div>
-<p class="cap">The same SAC policy, trained only on a linearized nominal model, under a 3 V, 0.1 s pulse disturbance on the Quanser QUBE-Servo 2. Without the EID observer the pendulum loses balance; with it, the pendulum recovers and stays upright.</p>
+<!-- TEASER: synced comparison video built by videotool/compose.py (left: without EID = 35316, right: with EID = 35317). -->
+<figure class="cmpv" id="teaser">
+  <video src="assets/video/compare.mp4" poster="assets/video/compare_poster.jpg" muted loop playsinline autoplay preload="metadata" controls aria-label="Hardware runs without and with EID compensation side by side, with the tracked pendulum tilt plotted below"></video>
+  <figcaption class="cap">The same SAC policy, trained only on a linearized nominal model, on the Quanser QUBE-Servo 2 under a 5.5 V, 0.1 s pulse at t = 7 s (Cases 3 and 4). Without EID (left) the pendulum loses balance and the swing-up controller takes over again; with EID (right) it recovers. The two runs are aligned at the pulse onset. Tilt is tracked from the video in the camera's view, so it is approximate and not the encoder measurement.</figcaption>
+</figure>
 
 <section id="abstract">
   <h2>Abstract</h2>
-  <p>A reinforcement learning (RL) policy trained on a simplified nominal model can suffer performance degradation when the dynamics and measurements of the physical system differ from its training environment. This paper develops and experimentally evaluates an equivalent-input-disturbance (EID) compensation framework for nominal-dynamics recovery in sim-to-real control. A soft actor-critic (SAC) policy is trained on a linearized model with sensor quantization. The same nominal model serves as the recovery target during hardware operation and is used to design the EID observer. During hardware operation, the trained policy is retained while the filtered EID estimate is subtracted from the control input to compensate for the dynamics mismatch. The residual EID is derived explicitly, and the compensation error is shown to be uniformly ultimately bounded.</p>
-  <p>The proposed method is evaluated through hardware experiments on a Quanser QUBE-Servo 2 rotary inverted pendulum. Without an injected pulse, EID compensation reduces the pendulum-angle root mean square (RMS) from 1.5762° to 0.6584°, a reduction of approximately 58.2%. The compensated controller recovers after a 3 V, 0.1 s pulse disturbance under which the uncompensated controller loses balance. In a separate comparison, sensor modeling reduces the control-input RMS from 2.5027 V to 1.7380 V while maintaining similar balancing performance. The results support the feasibility and measured benefit of deploying a nominal-model policy with EID compensation for upright balancing.</p>
+  <p>A reinforcement learning (RL) policy trained on a simplified nominal model can degrade on hardware whose dynamics and measurements differ from the model. This paper proposes an equivalent-input-disturbance (EID) compensation scheme that makes the physical plant behave like the nominal model used for training. A soft actor-critic (SAC) policy is trained on a linearized model with sensor quantization, and the same model is used to design the EID observer. On hardware, the policy is kept fixed and the filtered EID estimate is subtracted from its output. The residual EID after compensation is derived, and the compensation error of the ideal continuous-time error dynamics is shown to be uniformly ultimately bounded under a Hurwitz observer–filter error matrix and a rate-bounded exogenous EID.</p>
+  <p>On a Quanser QUBE-Servo 2 rotary inverted pendulum without an injected disturbance, the pendulum-angle root mean square (RMS) of the trained policy was 0.31° without compensation and 0.65° with compensation. After a 5.5 V, 0.1 s pulse, the compensated policy regained balance in all five trials and the uncompensated policy in none. Under a 3 V input offset, the deviation from the nominal-model response was 2.9° with compensation, compared with 55.7° without, and the filtered estimate reached the offset within approximately 0.35 s. Including the sensor model in training reduced the pendulum-angle RMS from 0.60° to 0.31°. EID compensation also raised the pulse success rate of a linear quadratic regulator from two to five of five trials.</p>
   <div class="stats">
-    <div class="stat"><b>−58.2%</b><span>Pendulum-angle RMS with EID, no pulse (1.5762° → 0.6584°)</span></div>
-    <div class="stat"><b>3 V pulse</b><span>Balance regained only with EID compensation</span></div>
-    <div class="stat"><b>−30.6%</b><span>Control-input RMS with sensor modeling (2.5027 V → 1.7380 V)</span></div>
+    <div class="stat"><b>0/5 → 5/5</b><span>Balance regained after a 5.5 V, 0.1 s pulse, without vs. with EID</span></div>
+    <div class="stat"><b>55.7° → 2.9°</b><span>RMS deviation from the nominal-model response under a 3 V input offset</span></div>
+    <div class="stat"><b>≈0.35 s</b><span>Time for the filtered EID estimate to reach the offset level</span></div>
+    <div class="stat"><b>2/5 → 5/5</b><span>Pulse success rate of an LQR baseline with the same EID loop</span></div>
   </div>
 </section>
 
 <section id="method">
   <h2>Method</h2>
-  <p>The framework uses the nominal model as a common target for policy learning and compensation. The policy is trained to control this model, and the EID loop subsequently compensates for the mismatch of the physical plant. Figure 1 summarizes these two phases.</p>
-  <p>In Fig. 1(a), the SAC policy is trained in the training environment, which consists of the nominal dynamics and the sensor model. The policy generates the control input <span class="m">u_s</span>, and the sensor model provides the quantized observation <span class="m">s_t</span>. In Fig. 1(b), the trained policy is applied to the physical plant with its parameters fixed. The EID loop is part of the EID-compensated physical plant; the policy receives <span class="m">s_t</span> from the physical sensors and generates <span class="m">u_s</span> as in training. The <i>Recovery target</i> arrow indicates that, for a given <span class="m">u_s</span>, the compensated plant should produce approximately the same response as the nominal model.</p>
+  <p>One linearized nominal model is the common reference for both phases. The policy is trained to control this model, and on hardware the EID loop compensates for the mismatch so that the physical plant responds like the model the policy was trained on. Sensor quantization is modeled during training to match the encoder measurements.</p>
 
+  <!-- ============ FIGURE 1 ============ To swap: overwrite assets/img/fig1.png and edit the caption. -->
   <figure id="fig1">
     <div class="plate"><img src="assets/img/fig1.png" alt="Policy learning on the nominal model and hardware operation with EID compensation" loading="lazy"></div>
-    <figcaption><b>Figure 1.</b> Policy learning on the nominal model and hardware operation with EID compensation. (a) The SAC policy is trained in the training environment consisting of the nominal dynamics and the sensor model. (b) The trained policy, with its parameters fixed, is applied to the physical plant compensated by the EID loop. The arrow labeled <i>Recovery target</i> indicates that the EID-compensated physical plant is made to behave approximately like the nominal dynamics.</figcaption>
+    <figcaption><b>Figure 1.</b> Policy learning on the nominal model and hardware operation with EID compensation. (a) The SAC policy is trained in the training environment consisting of the nominal dynamics and the sensor model. (b) The trained policy, with its parameters fixed, is applied to the physical plant compensated by the EID loop. The arrow labeled Recovery target indicates that the response of the EID-compensated plant is intended to approach that of the nominal dynamics.</figcaption>
   </figure>
 
   <h3>Contributions</h3>
   <ol class="contrib">
-    <li><b>A nominal-dynamics recovery framework for sim-to-real RL.</b> A single linearized nominal model is the common target for policy learning and EID compensation. Sensor characteristics enter training through quantization modeling, while the dynamics mismatch of the physical plant is compensated for by EID.</li>
-    <li><b>EID compensation with a fixed trained policy.</b> The scheme recovers the nominal dynamics on the physical plant while the trained policy remains fixed. The residual disturbance after compensation is derived explicitly, and the compensation error is shown to be uniformly ultimately bounded under a bounded-rate assumption on the disturbance.</li>
-    <li><b>Hardware validation.</b> Reduced pendulum-angle RMS during balancing, regained balance after a pulse that makes the uncompensated system fall, and reduced input RMS in a separate sensor-modeling comparison.</li>
+    <li><b>A deployment design</b> in which a single linearized nominal model is used both to train an SAC policy, with sensor quantization included in the training environment, and to design the EID observer that compensates for the dynamics mismatch of the physical plant.</li>
+    <li><b>A compensation-error analysis</b> that derives the residual EID after compensation, gives an ultimate bound on the observer/filter error under explicitly stated assumptions, and discusses the additional closed-loop condition required to relate this bound to recovery of the nominal response.</li>
+    <li><b>Hardware experiments</b> on a rotary inverted pendulum that quantify the benefit (pendulum-angle RMS and regained balance after a pulse) and cost (control effort) of EID compensation, the effect of sensor modeling and of the training model, and the performance relative to an LQR baseline with and without the same EID loop, using repeated trials for each condition.</li>
   </ol>
 
   <h3>Policy learning on the nominal model</h3>
-  <p>The nominal dynamics are <span class="m">\dot x = Ax + Bu,\; y = Cx</span>. A soft actor-critic policy is trained on this model with sensor quantization, maximizing the entropy-regularized objective</p>
-  <div class="eq">$$J(\pi)=\sum_{t=0}^{T}\mathbb{E}_{\rho_\pi}\big[r(s_t,a_t)+\alpha\,\mathcal{H}(\pi(\cdot\mid s_t))\big].$$</div>
-  <p>SAC is used without modification. The policy parameters stay fixed after training, so the contribution lies in the deployment architecture rather than a new update rule.</p>
+  <p>The nominal dynamics driven by the policy output are <span class="m">\dot x_n = Ax_n + Bu_s,\; y_n = Cx_n</span>. SAC is trained on this model with quantized encoder observations, maximizing the entropy-regularized return</p>
+  <div class="eq">$$J(\pi)=\sum_{t=0}^{T}\mathbb{E}_{\rho_\pi}\big[r(s_t,a_t)+\zeta\,\mathcal{H}(\pi(\cdot\mid s_t))\big].$$</div>
+  <p>On hardware the policy is used deterministically, <span class="m">u_s = 6\tanh(\mu_\phi(s_t))</span> V, and its parameters are never updated.</p>
 
-  <h3>EID compensation at deployment</h3>
-  <p>The effect of model mismatch and disturbances is represented as an equivalent input disturbance <span class="m">d_{eid}</span>, estimated by a state observer built from the same nominal matrices and passed through a low-pass filter. The filtered estimate is subtracted from the policy output <span class="m">u_s</span>, which gives</p>
+  <h3>EID compensation on hardware</h3>
+  <p>The plant is represented as <span class="m">\dot x = Ax + B(u + d_{eid}),\; y = Cx</span>, where <span class="m">d_{eid}</span> lumps the model mismatch and disturbances at the input. A state observer built from the same nominal matrices gives the EID estimate, which is low-pass filtered and subtracted from the policy output:</p>
+  <div class="eq">$$\dot{\hat x}=A\hat x+Bu_s+L(y-C\hat x),\qquad \hat d_{eid}=B^{+}L(y-C\hat x)+u_s-u,$$
+  $$\tau\dot{\hat d}_{eid,f}+\hat d_{eid,f}=\hat d_{eid},\qquad u=u_s-\hat d_{eid,f}.$$</div>
+  <p>Substituting the compensated input into the plant shows the recovery mechanism:</p>
   <div class="eq">$$\dot x = Ax + Bu_s + B\big(d_{eid}-\hat d_{eid,f}\big).$$</div>
-  <p>The first two terms are the nominal dynamics driven by the learned policy; the last term is the residual equivalent input disturbance. Shrinking this residual makes the physical closed loop recover the behavior seen during training.</p>
+  <p>The first two terms are the nominal dynamics driven by the learned policy; the last term is the residual EID after compensation.</p>
 
-  <p>Figure 2 shows the implementation. The learned policy provides <span class="m">u_s</span>, and the EID loop uses the measured output and the nominal model to compute <span class="m">\hat d_{eid,f}</span>. The state observer <span class="m">\dot{\hat x}=A\hat x+Bu_s+L(y-C\hat x)</span> gives the EID estimate <span class="m">\hat d_{eid}=B^{+}L(y-C\hat x)+u_s-u</span>, which is low-pass filtered by <span class="m">\tau\dot{\hat d}_{eid,f}+\hat d_{eid,f}=\hat d_{eid}</span>, and the input applied to the actuator is <span class="m">u=u_s-\hat d_{eid,f}</span>.</p>
+  <!-- ============ FIGURE 2 ============ To swap: overwrite assets/img/fig2.png and edit the caption. -->
   <figure id="fig2">
     <div class="plate"><img src="assets/img/fig2.png" alt="EID compensation loop around the physical plant" loading="lazy"></div>
-    <figcaption><b>Figure 2.</b> EID compensation around the physical plant. The trained policy generates the nominal control input <span class="m">u_s</span>, and the filtered EID estimate is subtracted to obtain the applied input. The equation numbers in the diagram refer to the observer, EID estimate, and filter equations in the paper.</figcaption>
+    <figcaption><b>Figure 2.</b> EID compensation around the physical plant. The trained policy generates the nominal control input <span class="m">u_s</span>, and the filtered EID estimate is subtracted to obtain the applied input. The compensated command is limited to [−6, 6] V before it is fed back to the estimator, and the injected pulse is added after the limit, so the applied voltage includes the pulse.</figcaption>
   </figure>
 
   <div class="thm">
-    <p><b>Theorem 1 (compensation error).</b> If the augmented error matrix <span class="m">A_a</span> is Hurwitz and <span class="m">|\dot d_{eid}|\le\delta_{\max}</span>, the augmented error <span class="m">\tilde x_a=[\tilde x^{T},\tilde d_{eid}]^{T}</span> is globally uniformly ultimately bounded, with</p>
+    <p><b>Proposition 1 (compensation error).</b> Suppose the plant admits the EID representation with an exogenous, differentiable <span class="m">d_{eid}</span> and <span class="m">|\dot d_{eid}|\le\delta_{\max}</span>. If the augmented observer–filter error matrix <span class="m">A_a</span> is Hurwitz, the error <span class="m">\tilde x_a=[\tilde x^{T},\tilde d_{eid}]^{T}</span> is uniformly ultimately bounded, with</p>
     <div class="eq">$$\limsup_{t\to\infty}\|\tilde x_a(t)\|_2\le 2c_a\sqrt{\frac{\lambda_{\max}(P_a)}{\lambda_{\min}(P_a)}},\qquad c_a=\|P_aB_a\|_2\,\delta_{\max}.$$</div>
-    <p style="margin:0">If <span class="m">\delta\equiv0</span>, the error converges exponentially to zero.</p>
+    <p style="margin:0">If <span class="m">\delta\equiv0</span>, the error converges exponentially to zero. The paper discusses where these assumptions hold only approximately (inertia offsets, voltage limits, sampled implementation) and why a bounded <span class="m">\tilde d_{eid}</span> alone does not bound the deviation from the nominal trajectory.</p>
+  </div>
+</section>
+
+<section id="setup">
+  <h2>Experimental Setup</h2>
+  <p>A Quanser QUBE-Servo 2 is balanced upright after an energy-based swing-up; the RL controller takes over when the pendulum is within 15° of upright. A deliberate mismatch is imposed by using <span class="m">J_r^*=1.05J_r</span> and <span class="m">J_p^*=1.1J_p</span> in the nominal model for both training and observer design.</p>
+  <div class="scroll tbl">
+    <table class="spec">
+      <tbody>
+        <tr><td>Training</td><td>SAC (PyTorch), 3,000 episodes, seed 0, 10 ms period, encoder quantization 2π/2048 rad</td></tr>
+        <tr><td>Observer</td><td>Pole placement, eig(A − LC) = −40, −45, −50, −55; filter τ = 0.1 s; max Re λ(A<sub>a</sub>) = −14.4 s⁻¹</td></tr>
+        <tr><td>Hardware</td><td>MATLAB, 1 ms sampling (policy, observer and filter), voltage limit [−6, 6] V, 10 s runs</td></tr>
+        <tr><td>Disturbances</td><td>Pulse added after the voltage limit at t = 7 s; constant input offsets from RL activation</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
 <section id="results">
   <h2>Hardware Results</h2>
-  <p>Experiments run on a Quanser QUBE-Servo 2 in MATLAB at a 1 ms sampling period for 10 s. A swing-up maneuver precedes balancing, and the RL controller takes over when the pendulum is within 15° of upright. To introduce model mismatch, the nominal inertias were set to <span class="m">J_r^*=1.05J_r</span> and <span class="m">J_p^*=1.1J_p</span>.</p>
 
-<figure id="overview">
-    <img id="ov-img" src="assets/img/results_overview.png" alt="Hardware experiments with the nominal-model policy: balancing error, pulse recovery, and sensor modeling">
-    <figcaption><b>Results at a glance.</b> Hardware experiments with the nominal-model policy on the QUBE-Servo 2. Left: EID compensation lowers the pendulum-angle RMS by 58.2% without an injected disturbance (1.5762° → 0.6584°, t = 4–10 s). Middle: under a 3 V, 0.1 s input pulse at t = 7 s, balance is lost without EID and regained with EID. Right: in a separate comparison, sensor modeling lowers the control-input RMS by 30.6% (2.5027 V → 1.7380 V).</figcaption>
+  <!-- ============ SLOT: RESULTS AT A GLANCE (to be added) ============
+       To fill: save the figure as assets/img/results_overview_v6.png. It appears automatically;
+       until then the dashed placeholder is shown. Then edit the caption below. -->
+  <figure id="overview">
+    <img id="ov-img" src="assets/img/results_overview_v6.png" alt="Experimental results at a glance">
+    <figcaption><b>Results at a glance.</b> Summary of the hardware experiments.</figcaption>
   </figure>
-  <template id="ph-tpl"><div class="ph"><strong>Results-at-a-glance figure</strong>Coming soon. Save it as assets/img/results_overview.png and it will appear here.</div></template>
+  <template id="ph-tpl"><div class="ph"><strong>Results-at-a-glance figure</strong>Coming soon. Save it as assets/img/results_overview_v6.png and it will appear here.</div></template>
 
-  <h3>Scenario 1 · Policies trained on the linearized vs. nonlinear model</h3>
-  <p>In training, the linearized model reached 500 good episodes (return above 980 with balance kept for the full 10 s) about 350 episodes earlier than Quanser's nonlinear model. For hardware, the linearized-model policy was taken after 3,000 episodes and the nonlinear-model policy after 20,000 episodes, because the latter had not converged at 3,000 episodes. On hardware, both selected policies balance the pendulum, and the linearized-model policy uses a smaller control input in the recorded responses.</p>
-  <figure class="narrow">
-    <div class="plate"><img src="assets/img/fig3.png" alt="Training comparison of linearized and nonlinear models" loading="lazy"></div>
-    <figcaption><b>Figure 3.</b> Training comparison: (a) pendulum angle; (b) arm angle; (c) episode returns; (d) cumulative number of good episodes.</figcaption>
+  <h3>Scenario 1 · Can a nominal-model policy control the hardware?</h3>
+  <p>The linearized-model policy balanced the pendulum in all five trials without compensation (angle RMS 0.312 ± 0.106°, input RMS 0.807 ± 0.028 V). A policy trained on Quanser's more detailed nonlinear model also balanced, but with a larger angle RMS (0.596°) and input RMS (1.219 V), holding the arm near +10° while the pendulum oscillated at about 4 Hz.</p>
+  <figure class="cmpv">
+    <video src="assets/video/model_compare.mp4" poster="assets/video/model_compare_poster.jpg" muted loop playsinline autoplay preload="metadata" controls aria-label="Hardware runs of the policies trained on the linearized and nonlinear models side by side, with the tracked pendulum tilt plotted below"></video>
+    <figcaption class="cap">Policies trained on the linearized model (left) and on Quanser's nonlinear model (right), both without EID and without a pulse, aligned at the start of swing-up. Tilt is tracked from the video in the camera's view and is approximate.</figcaption>
   </figure>
   <div class="pair">
-    <figure><div class="plate"><img src="assets/img/fig4.png" alt="Hardware response of linearized-model policy" loading="lazy"></div>
-      <figcaption><b>Figure 4.</b> Policy trained on the linearized nominal model: (a) pendulum angle; (b) motor voltage.</figcaption></figure>
-    <figure><div class="plate"><img src="assets/img/fig5.png" alt="Hardware response of nonlinear-model policy" loading="lazy"></div>
-      <figcaption><b>Figure 5.</b> Policy trained on the nonlinear model: (a) pendulum angle; (b) motor voltage.</figcaption></figure>
+    <figure><div class="plate"><img src="assets/img/fig3.png" alt="Linearized-model policy without EID" loading="lazy"></div>
+      <figcaption><b>Figure 3.</b> Linearized-model policy, no EID, no pulse: (a) pendulum deviation; (b) arm angle; (c) motor voltage. Gray band: swing-up.</figcaption></figure>
+    <figure><div class="plate"><img src="assets/img/fig4.png" alt="Linearized vs nonlinear training model on hardware" loading="lazy"></div>
+      <figcaption><b>Figure 4.</b> Policies trained on the linearized model (with sensor model) and on the nonlinear model (without): (a) pendulum deviation; (b) arm angle.</figcaption></figure>
   </div>
 
   <h3>Scenario 2 · Effect of EID compensation</h3>
-  <p>Without a pulse, the nominal-model policy balances on its own and EID reduces the steady-state oscillation, at the cost of a larger control input. With a 3 V, 0.1 s pulse at t = 7 s, the uncompensated pendulum falls, while the compensated one returns near upright at about t = 8 s.</p>
-  <div class="pair">
-    <figure><div class="plate"><img src="assets/img/fig6.png" alt="Without EID, no pulse" loading="lazy"></div>
-      <figcaption><b>Figure 6.</b> Without EID, no pulse (Case 1).</figcaption></figure>
-    <figure><div class="plate"><img src="assets/img/fig8.png" alt="Without EID, 3 V pulse" loading="lazy"></div>
-      <figcaption><b>Figure 8.</b> Without EID, 3 V pulse at t = 7 s (Case 3): balance is lost.</figcaption></figure>
-    <figure><div class="plate"><img src="assets/img/fig7.png" alt="With EID, no pulse" loading="lazy"></div>
-      <figcaption><b>Figure 7.</b> With EID, no pulse (Case 2): (c) shows the EID estimate.</figcaption></figure>
-    <figure><div class="plate"><img src="assets/img/fig9.png" alt="With EID, 3 V pulse" loading="lazy"></div>
-      <figcaption><b>Figure 9.</b> With EID, 3 V pulse at t = 7 s (Case 4): balance is regained.</figcaption></figure>
-  </div>
-
-  <h3>Scenario 3 · Different pulse amplitudes</h3>
-  <p>Pendulum-angle RMS (degrees) over t = 4–10 s, including the pulse transient. The compensated controller is lower at every amplitude where both stay balanced.</p>
-  <div class="scroll">
+  <p>Without a disturbance, compensation did not reduce the oscillation: it adds estimation noise to the input when the mismatch is small. Under a 5.5 V, 0.1 s pulse at t = 7 s, the uncompensated pendulum fell in every trial, while the compensated one regained balance in every trial, 2.30 s after the pulse onset.</p>
+  <div class="scroll tbl">
     <table>
-      <thead><tr><th>Controller</th><th>No pulse</th><th>0.5 V</th><th>1 V</th><th>1.5 V</th><th>2 V</th><th>2.5 V</th><th>3 V</th></tr></thead>
+      <thead><tr><th>Case</th><th>Success</th><th>Angle RMS [°]</th><th>Input RMS [V]</th><th>max |u| [V]</th><th>Recovery [s]</th></tr></thead>
       <tbody>
-        <tr class="eid"><td>Nominal-model policy with EID</td><td>0.6584</td><td>0.7074</td><td>0.7383</td><td>0.9105</td><td>1.2875</td><td>2.0803</td><td>7.4112</td></tr>
-        <tr><td>Nominal-model policy without EID</td><td>1.5762</td><td>1.4203</td><td>1.4203</td><td>1.8266</td><td>1.7558</td><td>8.2877</td><td class="fail">Loss of balance</td></tr>
+        <tr><td>1 · no EID, no pulse</td><td>5/5</td><td>0.312 ± 0.106</td><td>0.807 ± 0.028</td><td>2.00 ± 0.18</td><td>–</td></tr>
+        <tr><td>2 · EID, no pulse</td><td>5/5</td><td>0.652 ± 0.041</td><td>0.837 ± 0.012</td><td>2.44 ± 0.62</td><td>–</td></tr>
+        <tr><td>3 · no EID, 5.5 V pulse</td><td class="fail">0/5</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr class="eid"><td>4 · EID, 5.5 V pulse</td><td>5/5</td><td>2.366 ± 0.046</td><td>1.345 ± 0.018</td><td>6.00 ± 0.00</td><td>2.30 ± 0.04</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tcap">Five trials per case, t = 4–10 s, mean ± std over successful trials. Recovery: |α − π| &lt; 2° held for 0.5 s.</p>
+  <figure><div class="plate"><img src="assets/img/fig5.png" alt="With EID, no pulse" loading="lazy"></div>
+    <figcaption><b>Figure 5.</b> With EID, no pulse (Case 2): (a) pendulum deviation; (b) arm angle; (c) applied voltage <span class="m">u</span>; (d) policy output <span class="m">u_s</span>; (e) filtered EID estimate, which stays within ±0.4 V.</figcaption></figure>
+  <div class="pair">
+    <figure><div class="plate"><img src="assets/img/fig6.png" alt="Without EID, 5.5 V pulse" loading="lazy"></div>
+      <figcaption><b>Figure 6.</b> Without EID, 5.5 V pulse (Case 3): balance is lost and the swing-up controller is reactivated.</figcaption></figure>
+    <figure><div class="plate"><img src="assets/img/fig9.png" alt="Constant 3 V input offset" loading="lazy"></div>
+      <figcaption><b>Figure 9.</b> Constant 3 V input offset: without EID the arm is displaced by up to 90°; with EID the estimate settles at the offset (c).</figcaption></figure>
+  </div>
+  <figure><div class="plate"><img src="assets/img/fig7.png" alt="With EID, 5.5 V pulse" loading="lazy"></div>
+    <figcaption><b>Figure 7.</b> With EID, 5.5 V pulse (Case 4): the pendulum regains balance. The EID estimate rises to about 2.3 V during the pulse; with τ = 0.1 s it cannot follow the full 5.5 V within 0.1 s.</figcaption></figure>
+
+  <p>Under a constant 2 or 3 V offset, the compensated response was nearly independent of the offset amplitude and close to the undisturbed Case 2, which is the behavior expected from nominal-dynamics recovery.</p>
+  <div class="scroll tbl">
+    <table>
+      <thead><tr><th>Offset</th><th>EID</th><th>Angle RMS [°]</th><th>Input RMS [V]</th><th>max |θ| [°]</th><th>At limit [%]</th></tr></thead>
+      <tbody>
+        <tr><td>0 V</td><td>off</td><td>0.312 ± 0.106</td><td>0.807 ± 0.028</td><td>17.9 ± 5.2</td><td>0</td></tr>
+        <tr class="eid"><td>0 V</td><td>on</td><td>0.652 ± 0.041</td><td>0.837 ± 0.012</td><td>24.7 ± 0.4</td><td>0</td></tr>
+        <tr><td>2 V</td><td>off</td><td>0.974 ± 0.193</td><td>1.63 ± 1.98</td><td>59.9 ± 15.5</td><td>14.4 ± 32.3</td></tr>
+        <tr class="eid"><td>2 V</td><td>on</td><td>0.725 ± 0.028</td><td>0.888 ± 0.008</td><td>27.8 ± 0.4</td><td>0</td></tr>
+        <tr><td>3 V</td><td>off</td><td>1.512 ± 0.902</td><td>3.24 ± 1.69</td><td>81.5 ± 15.0</td><td>46.8 ± 42.7</td></tr>
+        <tr class="eid"><td>3 V</td><td>on</td><td>0.687 ± 0.018</td><td>0.872 ± 0.018</td><td>27.6 ± 0.7</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tcap">Five trials per condition, t = 4–10 s. All trials stayed balanced. At limit: share of samples with the command at the ±6 V limit.</p>
+
+  <figure><div class="plate"><img src="assets/img/fig8.png" alt="Comparison with the nominal-model response" loading="lazy"></div>
+    <figcaption><b>Figure 8.</b> Hardware vs. nominal-model response: (a, b) no disturbance; (c, d) constant 3 V offset. Over t = 4–10 s the RMS deviation ‖y − y<sub>n</sub>‖ was 11.2° without and 8.4° with EID undisturbed, and 55.7° vs. 2.9° under the offset (one trial each).</figcaption></figure>
+
+  <h3>Scenario 3 · Pulse amplitude and duration</h3>
+  <p>Up to 3 V, the angle RMS was lower without compensation; the two were similar at 4 V. At 5 V, compensation reduced the RMS, and at 5.5 V only the compensated controller stayed balanced. Recovery was faster with EID at every nonzero amplitude.</p>
+  <div class="scroll tbl">
+    <table>
+      <thead><tr><th>Pendulum-angle RMS [°]</th><th>No pulse</th><th>2 V</th><th>3 V</th><th>4 V</th><th>5 V</th><th>5.5 V</th></tr></thead>
+      <tbody>
+        <tr class="eid"><td>With EID</td><td>0.652</td><td>0.685</td><td>0.843</td><td>0.939</td><td>1.377</td><td>2.366</td></tr>
+        <tr><td>Without EID</td><td>0.312</td><td>0.545</td><td>0.719</td><td>0.927</td><td>1.976</td><td class="fail">Lost (0/5)</td></tr>
+        <tr><th style="text-align:left;padding-top:16px">Recovery time [s]</th><td colspan="6"></td></tr>
+        <tr class="eid"><td>With EID</td><td>–</td><td>0.10</td><td>0.12</td><td>0.33</td><td>0.48</td><td>2.30</td></tr>
+        <tr><td>Without EID</td><td>–</td><td>0.12</td><td>0.20</td><td>0.47</td><td>0.72</td><td>–</td></tr>
       </tbody>
     </table>
   </div>
   <div class="bars" id="bars" aria-label="Pendulum-angle RMS by pulse amplitude"></div>
-  <div class="legend"><span><i style="background:var(--acc)"></i>With EID</span><span><i style="background:var(--mute);opacity:.55"></i>Without EID</span><span>Bar length ∝ RMS (°); 3 V without EID: loss of balance</span></div>
+  <div class="legend"><span><i style="background:var(--acc)"></i>With EID</span><span><i style="background:var(--mute);opacity:.55"></i>Without EID</span><span>Bar length ∝ angle RMS (°); hatched: loss of balance</span></div>
+  <p class="tcap">Means over t = 4–10 s; 0 V and 5.5 V: five trials, other amplitudes: three trials. Standard deviations are in the paper.</p>
+
+  <p>For pulses longer than the filter time constant (2.5 V for 0.3 s and 0.5 s), the estimate approached the pulse amplitude, and compensation cut the angle RMS (1.139° → 0.864° and 1.691° → 0.904°), the arm excursion (38.9° → 23.9° and 54.5° → 24.3°) and the recovery time (0.81 → 0.50 s and 1.53 → 0.69 s).</p>
+  <figure class="narrow"><div class="plate"><img src="assets/img/fig10.png" alt="2.5 V pulses of 0.3 s and 0.5 s" loading="lazy"></div>
+    <figcaption><b>Figure 10.</b> 2.5 V pulse of 0.3 s (a, c) and 0.5 s (b, d): pendulum deviation (top) and arm angle (bottom).</figcaption></figure>
 
   <h3>Scenario 4 · Effect of sensor modeling</h3>
-  <p>Both policies balance the pendulum, but the one trained with sensor quantization needs a smaller control input: RMS 1.7380 V versus 2.5027 V, about 30.6% lower.</p>
-  <figure class="narrow">
-    <div class="plate"><img src="assets/img/fig10.png" alt="With and without sensor modeling" loading="lazy"></div>
-    <figcaption><b>Figure 10.</b> (a) Pendulum angle; (b) motor voltage without sensor modeling; (c) with sensor modeling.</figcaption>
-  </figure>
+  <p>Modeling encoder quantization and the velocity computation during training reduced the pendulum-angle RMS from 0.602° to 0.312°. The policy trained on exact states oscillated faster (about 1.2 Hz) with a steady arm offset of about −8°.</p>
+  <div class="pair" style="align-items:center">
+    <figure><div class="plate"><img src="assets/img/fig11.png" alt="With and without sensor modeling" loading="lazy"></div>
+      <figcaption><b>Figure 11.</b> Policies trained with and without sensor modeling, both without EID: pendulum deviation.</figcaption></figure>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Training environment</th><th>Angle RMS [°]</th><th>Input RMS [V]</th></tr></thead>
+        <tbody>
+          <tr class="eid"><td>Linearized + sensor model</td><td>0.312 ± 0.106</td><td>0.807 ± 0.028</td></tr>
+          <tr><td>Nonlinear, no sensor model</td><td>0.596 ± 0.337</td><td>1.219 ± 0.182</td></tr>
+          <tr><td>Linearized, no sensor model</td><td>0.602 ± 0.040</td><td>0.513 ± 0.011</td></tr>
+        </tbody>
+      </table>
+      <p class="tcap">Five trials per policy, no EID, no pulse.</p>
+    </div>
+  </div>
+
+  <h3>Scenario 5 · Comparison with baseline controllers</h3>
+  <p>An LQR designed for the same nominal model regulated more tightly and recovered faster than the SAC policy, so the RL policy does not outperform the model-based baseline in this linear range. The point is that EID compensation raises the pulse success rate for both controllers. A domain-randomized SAC policy (inertias × U(0.7, 1.3)) improved undisturbed regulation but fell after the pulse in every trial.</p>
+  <div class="scroll tbl">
+    <table>
+      <thead><tr><th>Controller</th><th>No pulse: α RMS [°]</th><th>5.5 V pulse: success</th><th>α RMS [°]</th><th>u RMS [V]</th><th>Recovery [s]</th></tr></thead>
+      <tbody>
+        <tr><td>LQR</td><td>0.133 ± 0.018</td><td>2/5</td><td>2.095 ± 0.002</td><td>0.958 ± 0.012</td><td>0.53 ± 0.01</td></tr>
+        <tr class="eid"><td>LQR + EID</td><td>0.165 ± 0.002</td><td>5/5</td><td>2.083 ± 0.208</td><td>0.984 ± 0.063</td><td>0.48 ± 0.02</td></tr>
+        <tr><td>SAC</td><td>0.312 ± 0.106</td><td class="fail">0/5</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr class="eid"><td>SAC + EID</td><td>0.652 ± 0.041</td><td>5/5</td><td>2.366 ± 0.046</td><td>1.345 ± 0.018</td><td>2.30 ± 0.04</td></tr>
+        <tr><td>DR-SAC</td><td>0.263 ± 0.019</td><td class="fail">0/3</td><td>–</td><td>–</td><td>–</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tcap">No pulse: three trials for LQR and DR-SAC, five for SAC. 5.5 V pulse: five trials, three for DR-SAC.</p>
 </section>
 
 <section id="videos">
   <h2>Experiment Videos</h2>
-  <p>Same nominal-model policy, same 3 V, 0.1 s pulse disturbance; the only difference is the EID observer (cf. Figs. 8 and 9).</p>
+  <p>The original recordings behind the comparison videos above.</p>
+  <h3>Training model (Scenario 1)</h3>
   <div class="teaser">
     <figure class="vid" style="margin:0">
-      <video src="assets/video/exp1.mp4" poster="assets/video/exp1_poster.jpg" controls muted playsinline preload="metadata"></video>
-      <figcaption class="cap"><b>Without EID observer.</b> The pendulum loses balance after the pulse.</figcaption>
+      <span class="lab good">Linearized model</span>
+      <video src="assets/video/lin.mp4" poster="assets/video/lin_poster.jpg" controls muted playsinline preload="metadata"></video>
+      <figcaption class="cap">Policy trained on the linearized nominal model with the sensor model.</figcaption>
     </figure>
     <figure class="vid" style="margin:0">
+      <span class="lab bad">Nonlinear model</span>
+      <video src="assets/video/nonlin.mp4" poster="assets/video/nonlin_poster.jpg" controls muted playsinline preload="metadata"></video>
+      <figcaption class="cap">Policy trained on Quanser's nonlinear model.</figcaption>
+    </figure>
+  </div>
+  <h3>EID compensation under a 5.5 V pulse (Cases 3 and 4)</h3>
+  <div class="teaser">
+    <figure class="vid" style="margin:0">
+      <span class="lab bad">Without EID observer</span>
+      <video src="assets/video/exp1.mp4" poster="assets/video/exp1_poster.jpg" controls muted playsinline preload="metadata"></video>
+      <figcaption class="cap">The pendulum loses balance after the pulse.</figcaption>
+    </figure>
+    <figure class="vid" style="margin:0">
+      <span class="lab good">With EID observer</span>
       <video src="assets/video/exp2.mp4" poster="assets/video/exp2_poster.jpg" controls muted playsinline preload="metadata"></video>
-      <figcaption class="cap"><b>With EID observer.</b> The pendulum regains balance after the pulse.</figcaption>
+      <figcaption class="cap">The pendulum regains balance after the pulse.</figcaption>
     </figure>
   </div>
 </section>
 
 <section id="limitations">
-  <h2>Scope and Limitations</h2>
-  <p>The experiments cover balancing around the upright position on a single platform, with the specified parameter mismatch and short pulse disturbances. The compensation-error analysis does not guarantee global stability of the closed loop with the neural-network policy. The experiments do not directly compare the full state with the undisturbed trajectory of the nominal model. Persistent disturbances, a wider nonlinear range, repeated-trial variability and comparisons with alternative transfer controllers are left for future work.</p>
+  <h2>Trade-offs and Limitations</h2>
+  <p>Compensation trades regulation accuracy in the undisturbed case for robustness to input disturbances: without a disturbance it raised the pendulum-angle RMS from 0.31° to 0.65° for SAC and from 0.13° to 0.17° for LQR, because estimation noise enters the input when the mismatch is small. The benefit appeared for pulses of 5 V or more, for pulses longer than the filter time constant, and under constant offsets.</p>
+  <p>The experiments cover balancing around the upright position on a single platform with the specified inertia mismatch, short pulses and constant offsets. The analysis relies on assumptions that hold only approximately and does not guarantee closed-loop stability with the neural-network policy. Results use one policy per training environment (seed 0), and the nominal-response comparison uses one trial per condition.</p>
 </section>
 
 <section id="bibtex">
@@ -279,10 +382,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);fo
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
 {
-  const amps=['None','0.5 V','1 V','1.5 V','2 V','2.5 V','3 V'];
-  const eid=[0.6584,0.7074,0.7383,0.9105,1.2875,2.0803,7.4112];
-  const noe=[1.5762,1.4203,1.4203,1.8266,1.7558,8.2877,null];
-  const max=8.5;
+  const amps=['None','2 V','3 V','4 V','5 V','5.5 V'];
+  const eid=[0.652,0.685,0.843,0.939,1.377,2.366];
+  const noe=[0.312,0.545,0.719,0.927,1.976,null];
+  const max=2.5;
   const w=v=>(v/max*100).toFixed(1)+'%';
   document.getElementById('bars').innerHTML=amps.map((a,i)=>
     `<div class="bar"><span>${a}</span><div class="track"><i class="e" style="width:${w(eid[i])}" title="With EID ${eid[i]}°"></i>${
