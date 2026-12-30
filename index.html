@@ -123,7 +123,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);fo
 <!-- TEASER: synced comparison video built by videotool/compose.py (left: without EID = 35316, right: with EID = 35317). -->
 <figure class="cmpv" id="teaser">
   <video src="assets/video/compare.mp4" poster="assets/video/compare_poster.jpg" muted loop playsinline autoplay preload="metadata" controls aria-label="Hardware runs without and with EID compensation side by side, with the tracked pendulum tilt plotted below"></video>
-  <figcaption class="cap">The same SAC policy, trained only on a linearized nominal model, on the Quanser QUBE-Servo 2 under a 5.5 V, 0.1 s pulse at t = 7 s (Cases 3 and 4). Without EID (left) the pendulum loses balance and the swing-up controller takes over again; with EID (right) it recovers. The two runs are aligned at the pulse onset. Tilt is tracked from the video in the camera's view, so it is approximate and not the encoder measurement.</figcaption>
+  <figcaption class="cap">The same SAC policy, trained only on a linearized nominal model, on the Quanser QUBE-Servo 2 under a 5.5 V, 0.1 s pulse at t = 7 s (Cases 3 and 4). Without EID (left) the pendulum loses balance and the swing-up controller takes over again; with EID (right) it recovers. The two runs are aligned at the pulse onset. Tilt is tracked from the video in the camera's view, so it is approximate and not the encoder measurement. Video from a separate run; values in the tables and figures are from the recorded trials.</figcaption>
 </figure>
 
 <section id="abstract">
@@ -212,7 +212,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);fo
   <p>The linearized-model policy balanced the pendulum in all five trials without compensation (angle RMS 0.312 ± 0.106°, input RMS 0.807 ± 0.028 V). A policy trained on Quanser's more detailed nonlinear model also balanced, but with a larger angle RMS (0.596°) and input RMS (1.219 V), holding the arm near +10° while the pendulum oscillated at about 4 Hz.</p>
   <figure class="cmpv">
     <video src="assets/video/model_compare.mp4" poster="assets/video/model_compare_poster.jpg" muted loop playsinline autoplay preload="metadata" controls aria-label="Hardware runs of the policies trained on the linearized and nonlinear models side by side, with the tracked pendulum tilt plotted below"></video>
-    <figcaption class="cap">Policies trained on the linearized model (left) and on Quanser's nonlinear model (right), both without EID and without a pulse, aligned at the start of swing-up. Tilt is tracked from the video in the camera's view and is approximate.</figcaption>
+    <figcaption class="cap">Policies trained on the linearized model (left) and on Quanser's nonlinear model (right), both without EID and without a pulse, aligned at the start of swing-up. Tilt is tracked from the video in the camera's view and is approximate. Video from a separate run; values in the tables and figures are from the recorded trials.</figcaption>
   </figure>
   <div class="pair">
     <figure><div class="plate"><img src="assets/img/fig3.png" alt="Linearized-model policy without EID" loading="lazy"></div>
@@ -326,7 +326,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);fo
 
 <section id="videos">
   <h2>Experiment Videos</h2>
-  <p>The original recordings behind the comparison videos above.</p>
+  <p>The original recordings behind the comparison videos above. Videos are from separate runs; values in the tables and figures are from the recorded trials.</p>
   <h3>Training model (Scenario 1)</h3>
   <div class="teaser">
     <figure class="vid" style="margin:0">
